@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى أكابر | حكاية حب بدأت يوم الأحد 27/11/2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- شريط التقدم العلوي -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- هالات أضواء رومانسية متحركة في الخلفية -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <!-- خلفية البتلات والقلوب والنجوم والألعاب النارية -->
+  <canvas id="romance-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- شاشة الظرف الافتتاحية الفاخرة -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-glow"></div>
+    <div class="intro-rings" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="envelope-stage">
+      <div class="envelope-wrapper" id="open-envelope-btn" role="button" tabindex="0" aria-label="افتحي رسالة الحب">
+        <div class="envelope" id="intro-envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="mini-heart">♥</span>
+            <p class="env-to">إلى أميرتي <strong>أكابر</strong></p>
+            <small class="env-date">٢٧ / ١١ / ٢٠٢٦</small>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+        </div>
+        <div class="intro-badge">مفاجأة متحركة من القلب ✨</div>
+        <h1 class="intro-title">رسالة حب لـ <span>أكابر</span></h1>
+        <p class="intro-subtitle">
+          بصوت قلب <span class="my-name-text">محمد</span> — منذ الأحد ٢٧ / ١١ / ٢٠٢٦
+        </p>
+        <button type="button" class="btn-open-story">
+          <span>افتحي عالمنا</span>
+          <span class="pulse-heart">♥</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-heart">♥</span>
+        <span>أكابر</span>
+        <span class="brand-amp">&amp;</span>
+        <span class="my-name-text">محمد</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#story-counter">عدّادنا</a>
+        <a href="#love-cube-section">مكعب 3D</a>
+        <a href="#scratch-section">اكشطي المفاجأة</a>
+        <a href="#special-dates">تواريخنا</a>
+        <a href="#letters">رسايل ليكي</a>
+        <a href="#star-sky">فوانيس السما</a>
+        <a href="#cute-question">سؤال مهم</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="music-toggle" class="icon-btn" title="موسيقى رومانسية هادئة" aria-label="تشغيل أو إيقاف الموسيقى">
+          <span id="music-icon">♪</span>
+        </button>
+        <button id="edit-name-btn" class="edit-name-pill" title="تغيير اسمك في الموقع">
+          ✎ اكتب اسمك
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- القسم الرئيسي -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <div class="date-pill">
+            <span class="dot"></span>
+            بداية أجمل صدفة: الأحد ٢٧ / ١١ / ٢٠٢٦
+          </div>
+          <h1 class="hero-title">
+            يا <span class="gold-shimmer">أكابر</span>…
+            <br />
+            أنتِ أجمل حاجة حصلت في حياتي
+          </h1>
+          <p class="hero-typewriter" id="hero-typewriter" aria-live="polite"></p>
+          <p class="hero-lead">
+            من اللحظة اللي اتكلمنا فيها يوم الأحد ٢٧ نوفمبر ٢٠٢٦، والدنيا كلها بقى ليها طعم تاني،
+            ولون تاني، وضحكة ما بتفارقش قلبي. كل حركة ونبضة ولمعة في الصفحة دي بتقولك قد إيه
+            <span class="my-name-text">محمد</span> بيعشقك في كل ثانية.
+          </p>
+          <div class="hero-buttons">
+            <a href="#scratch-section" class="btn-primary">اكشطي مفاجأتك 🎁</a>
+            <button id="send-love-burst" class="btn-secondary">ألعاب نارية حب ✨</button>
+          </div>
+          <div class="couple-monogram glass-sheen tilt-card">
+            <div class="monogram-box">
+              <span class="monogram-label">هي</span>
+              <span class="monogram-name">أكابر</span>
+              <span class="monogram-date">٢٥ / ٧ / ٢٠٠٩</span>
+            </div>
+            <div class="monogram-connector">
+              <span class="beating-heart">♥</span>
+              <small>روحين في قلب واحد</small>
+            </div>
+            <div class="monogram-box">
+              <span class="monogram-label">هو</span>
+              <span class="monogram-name my-name-text">حبيبك</span>
+              <span class="monogram-date">٣ / ٣ / ٢٠٠٩</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة الشعر بإطار ضوئي دوّار -->
+        <div class="hero-card-wrap reveal">
+          <div class="glow-border-wrap tilt-card">
+            <div class="poetry-card glass-sheen">
+              <div class="floating-crown">♛</div>
+              <p class="poetry-tag">إهداء خاص للأميرة</p>
+              <blockquote class="poetry-quote">
+                «اسمُكِ <strong>أكابر</strong>…
+                <br />
+                وكأنكِ خُلقتِ لتكوني كبيرةً في قلبي،
+                <br />
+                وأغلى من في هذا الكون كلّه،
+                <br />
+                منذ أن نطقتِ أول كلمةٍ لي…
+                <br />
+                سكنَ الأمانُ روحي ولم يغادرها.»
+              </blockquote>
+              <div class="poetry-footer">
+                <span>بكل حب الدنيا</span>
+                <span class="signature my-name-text">حبيبك</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط رومانسي متحرك لا نهائي -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>♥ أكابر أميرتي</span>
+          <span>✦ الأحد ٢٧ / ١١ / ٢٠٢٦</span>
+          <span>❀ قمر ٢٥ / ٧ / ٢٠٠٩</span>
+          <span>♥ نبض ٣ / ٣ / ٢٠٠٩</span>
+          <span>✨ حكاية ملهاش نهاية</span>
+          <span>🌹 أجمل صدفة في عمري</span>
+        </div>
+        <div class="marquee-group">
+          <span>♥ أكابر أميرتي</span>
+          <span>✦ الأحد ٢٧ / ١١ / ٢٠٢٦</span>
+          <span>❀ قمر ٢٥ / ٧ / ٢٠٠٩</span>
+          <span>♥ نبض ٣ / ٣ / ٢٠٠٩</span>
+          <span>✨ حكاية ملهاش نهاية</span>
+          <span>🌹 أجمل صدفة في عمري</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- خط نبض القلب المتحرك + عدّاد قصة الحب -->
+    <section id="story-counter" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">نبض حيّ لا يتوقف</span>
+          <h2>بقينا مع بعض من امتى؟</h2>
+          <p>من أول كلام بينا يوم الأحد ٢٧ / ١١ / ٢٠٢٦ لحد اللحظة دي</p>
+        </div>
+
+        <!-- رسم نبض القلب المتحرك -->
+        <div class="ekg-wrap reveal" aria-hidden="true">
+          <svg class="ekg-svg" viewBox="0 0 600 90" preserveAspectRatio="none">
+            <path
+              class="ekg-bg"
+              d="M0,45 L140,45 L160,45 L175,20 L190,72 L208,10 L226,80 L242,45 L285,45 C295,22 320,22 325,40 C330,22 355,22 365,45 C375,65 340,80 325,85 C310,80 275,65 285,45 L410,45 L425,24 L440,68 L455,16 L470,74 L485,45 L600,45"
+            />
+            <path
+              class="ekg-pulse"
+              d="M0,45 L140,45 L160,45 L175,20 L190,72 L208,10 L226,80 L242,45 L285,45 C295,22 320,22 325,40 C330,22 355,22 365,45 C375,65 340,80 325,85 C310,80 275,65 285,45 L410,45 L425,24 L440,68 L455,16 L470,74 L485,45 L600,45"
+            />
+          </svg>
+        </div>
+
+        <div class="counter-grid reveal" id="love-timer">
+          <div class="counter-box glass-sheen float-bob">
+            <span class="counter-num" id="days">0</span>
+            <span class="counter-label">يوم</span>
+          </div>
+          <div class="counter-box glass-sheen float-bob delay-1">
+            <span class="counter-num" id="hours">0</span>
+            <span class="counter-label">ساعة</span>
+          </div>
+          <div class="counter-box glass-sheen float-bob delay-2">
+            <span class="counter-num" id="minutes">0</span>
+            <span class="counter-label">دقيقة</span>
+          </div>
+          <div class="counter-box glass-sheen float-bob delay-3">
+            <span class="counter-num" id="seconds">0</span>
+            <span class="counter-label">ثانية</span>
+          </div>
+        </div>
+
+        <p class="counter-caption reveal" id="heartbeats-caption">
+          وكل ثانية بتعدي، قلبي بيدق ليكي حب أكتر من الثانية اللي قبلها ♥
+        </p>
+      </div>
+    </section>
+
+    <!-- مكعب الذكريات ٣D الدوّار -->
+    <section id="love-cube-section" class="section alt-bg">
+      <div class="container cube-layout">
+        <div class="cube-info reveal">
+          <span class="section-tag">حاجة جديدة ٣D</span>
+          <h2>مكعب حبنا السحري</h2>
+          <p>
+            مكعب ثلاثي الأبعاد بيدور لوحده، وكل وجه فيه بيحمل علامة من حكايتنا.
+            تقدري تلفيه بإيدك أو تختاري الوجه من الأزرار!
+          </p>
+          <div class="cube-controls">
+            <button class="cube-btn active" data-rot="0,0">♥ أكابر</button>
+            <button class="cube-btn" data-rot="0,-90">✦ ٢٧/١١/٢٠٢٦</button>
+            <button class="cube-btn" data-rot="0,180">❀ ٢٥/٧/٢٠٠٩</button>
+            <button class="cube-btn" data-rot="0,90">♥ ٣/٣/٢٠٠٩</button>
+            <button class="cube-btn" data-rot="-90,0">👑 للأبد</button>
+            <button class="cube-btn" data-rot="90,0">✨ ضحكتك</button>
+          </div>
+        </div>
+
+        <div class="cube-stage reveal">
+          <div class="cube-3d" id="love-cube">
+            <div class="cube-face front">
+              <span>♥</span>
+              <h3>أكابر</h3>
+              <p>ملكة قلبي</p>
+            </div>
+            <div class="cube-face right">
+              <span>✦</span>
+              <h3>٢٧ / ١١ / ٢٠٢٦</h3>
+              <p>أول كلام يوم الأحد</p>
+            </div>
+            <div class="cube-face back">
+              <span>❀</span>
+              <h3>٢٥ / ٧ / ٢٠٠٩</h3>
+              <p>يوم ميلاد القمر</p>
+            </div>
+            <div class="cube-face left">
+              <span>♥</span>
+              <h3>٣ / ٣ / ٢٠٠٩</h3>
+              <p>ميلاد <span class="my-name-text">محمد</span></p>
+            </div>
+            <div class="cube-face top">
+              <span>♛</span>
+              <h3>للأبد ∞</h3>
+              <p>أنتِ اختياري الوحيد</p>
+            </div>
+            <div class="cube-face bottom">
+              <span>✨</span>
+              <h3>ضحكتك</h3>
+              <p>أحلى حاجة في الكون</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة اكشطي المفاجأة بالكانفاس -->
+    <section id="scratch-section" class="section">
+      <div class="container scratch-wrap reveal">
+        <div class="section-header">
+          <span class="section-tag">حركة تفاعلية جديدة 🎁</span>
+          <h2>اكشطي الكارت الذهبي يا أكابر</h2>
+          <p>امسحي الطبقة الذهبية بصباعك أو الماوس عشان تشوفي الرسالة السرية اللي مستخبية</p>
+        </div>
+
+        <div class="scratch-card" id="scratch-card">
+          <div class="scratch-secret">
+            <span class="secret-heart">💖</span>
+            <h3>مفاجأة من قلب <span class="my-name-text">محمد</span></h3>
+            <p id="scratch-secret-text">
+              يا أكابر… لو الدنيا كلها اتغيرت، إنتي الحاجة الوحيدة اللي عمري ما أفرط فيها أبدًا،
+              بحبك فوق كل كلام وفوق كل وصف! ♥
+            </p>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+        <div class="scratch-actions">
+          <button id="reset-scratch-btn" class="btn-secondary">كارت جديد برسالة تانية ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تواريخ محفورة في القلب -->
+    <section id="special-dates" class="section alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">أجمل ٣ تواريخ في عمري</span>
+          <h2>تواريخ محفورة في القلب</h2>
+          <p>اتولدنا في نفس السنة ٢٠٠٩… عشان القدر يجمعنا في ٢٠٢٦</p>
+        </div>
+
+        <div class="dates-grid">
+          <article class="date-card featured glass-sheen tilt-card reveal">
+            <div class="date-icon">✦</div>
+            <div class="date-badge">بداية الحكاية</div>
+            <h3>الأحد ٢٧ / ١١ / ٢٠٢٦</h3>
+            <p class="date-subtitle">يوم ما اتكلمنا لأول مرة</p>
+            <p class="date-desc">
+              اليوم اللي عمره ما هيتنسي أبدًا. يوم الأحد ده مكنش يوم عادي في النتيجة،
+              ده كان اليوم اللي ربنا بعتلي فيه أجمل إنسانة، وبدأ فيه صوتك ووجودك يغيّروا كل حياتي للأجمل.
+            </p>
+          </article>
+
+          <article class="date-card glass-sheen tilt-card reveal">
+            <div class="date-icon">❀</div>
+            <div class="date-badge">عيد ميلاد القمر</div>
+            <h3>٢٥ / ٧ / ٢٠٠٩</h3>
+            <p class="date-subtitle">يوم ما نورت الدنيا «أكابر»</p>
+            <p class="date-desc">
+              في ٢٥ يوليو ٢٠٠٩ اتولدت بنت مش زي أي بنت، اتولد الجمال والطيبة والضحكة اللي بتخطف القلب.
+              كل سنة وأنتِ منورة الدنيا ومنورة قلبي.
+            </p>
+            <div class="birthday-countdown" id="akaber-bday-countdown"></div>
+          </article>
+
+          <article class="date-card glass-sheen tilt-card reveal">
+            <div class="date-icon">♥</div>
+            <div class="date-badge">ميلاد عاشقك</div>
+            <h3>٣ / ٣ / ٢٠٠٩</h3>
+            <p class="date-subtitle">يوم ميلاد <span class="my-name-text">محمد</span></p>
+            <p class="date-desc">
+              في ٣ مارس ٢٠٠٩ اتولد قلب كان مستني سنين عشان يلاقيكي في الآخر ويعرف إن كل الانتظار ده
+              كان يستاهل عشان يكون ليكي ومعاكي يا أكابر.
+            </p>
+            <div class="birthday-countdown" id="my-bday-countdown"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- رسائل الحب الطويلة -->
+    <section id="letters" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">كلام طالع من جوه القلب</span>
+          <h2>رسايل حب إلى أكابر</h2>
+          <p>اختاري الظرف واقري اللي جواه</p>
+        </div>
+
+        <div class="letters-tabs reveal" role="tablist">
+          <button class="letter-tab active" data-letter="0">أول رسالة 💌</button>
+          <button class="letter-tab" data-letter="1">عن ضحكتك 🌸</button>
+          <button class="letter-tab" data-letter="2">أمان قلبي 🌙</button>
+          <button class="letter-tab" data-letter="3">وعد العمر كله 💍</button>
+        </div>
+
+        <div class="letter-paper glass-sheen reveal" id="letter-display">
+          <div class="letter-stamp">♥</div>
+          <h3 id="letter-title"></h3>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-sign">
+            <span>دايمًا ليكي،</span>
+            <strong class="my-name-text">محمد</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- برطمان رسائل الحب العشوائية -->
+    <section id="love-jar" class="section alt-bg">
+      <div class="container jar-container reveal">
+        <div class="section-header">
+          <span class="section-tag">كل ما تفتقديني أو تبتسمي</span>
+          <h2>برطمان كلام الحلو ليكي</h2>
+          <p>اضغطي على الزرار واطلعي رسالة حب جديدة مخصوص ليكي يا أكابر</p>
+        </div>
+
+        <div class="jar-stage">
+          <div class="jar-card glass-sheen">
+            <div class="jar-quote-mark">“</div>
+            <p id="jar-message" class="jar-message">
+              أنتِ مش بس حبيبتي يا أكابر… أنتِ دعوة حلوة استجابت ليّ من السما.
+            </p>
+            <div class="jar-meta">
+              <span id="jar-counter">رسالة ١ من ٢٤</span>
+              <span>• لـ أكابر ♥</span>
+            </div>
+          </div>
+          <button id="next-jar-msg" class="btn-primary jar-btn">
+            افتحي رسالة حب جديدة ♥
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- كروت ٣دي تتقلب: لماذا أحبك يا أكابر -->
+    <section id="reasons" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">كروت سحرية ٣D</span>
+          <h2>ليه بحبك يا أكابر؟</h2>
+          <p>اضغطي على أي كارت عشان يتقلب ويكشف سر من أسرار حبي ليكي</p>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- كوبونات الدلع والرومانسية -->
+    <section id="coupons" class="section alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">هدايا مفتوحة ليكي</span>
+          <h2>كوبونات الدلع الخاصة بـ أكابر</h2>
+          <p>اضغطي على أي كوبون عشان تحجزيه لنفسك وقت ما تحبي 🎟️</p>
+        </div>
+
+        <div class="coupons-grid" id="coupons-grid"></div>
+      </div>
+    </section>
+
+    <!-- سماء الفوانيس الطائرة والأمنيات -->
+    <section id="star-sky" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">فوانيس وشهب متحركة</span>
+          <h2>سماء أمنياتنا وفوانيس الحب 🏮</h2>
+          <p>اضغطي جوه السما عشان تطلّعي فانوس منوّر وشهب وأمنية حلوة لينا ✨</p>
+        </div>
+
+        <div class="sky-box reveal" id="sky-box">
+          <div class="sky-moon">🌙</div>
+          <div class="shooting-star s1"></div>
+          <div class="shooting-star s2"></div>
+          <div id="sky-stars-layer" class="sky-stars-layer"></div>
+          <div class="sky-wish-banner" id="sky-wish-banner">
+            اضغطي جوه السما عشان نطير فانوس حب بأمنية جديدة يا أكابر 🏮
+          </div>
+        </div>
+        <div class="sky-actions reveal">
+          <button id="light-star-btn" class="btn-primary">طلّعي فانوس حب للسما 🏮✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- سؤال لطيف تفاعلي -->
+    <section id="cute-question" class="section alt-bg">
+      <div class="container">
+        <div class="cute-card glass-sheen reveal" id="cute-card">
+          <span class="section-tag">اختبار سريع لقلبك 🥺</span>
+          <h2>يا أكابر… بتحبيني قد إيه؟ ♥</h2>
+          <p class="cute-sub">اختاري الإجابة الصح وبلاش غش 😄</p>
+          <div class="cute-arena" id="cute-arena">
+            <button id="yes-love-btn" class="btn-primary">طبعًا بموت فيك! 💖</button>
+            <button id="no-love-btn" class="btn-secondary dodge-btn">لأ / شوية صغيرين 😜</button>
+          </div>
+          <p id="cute-reaction" class="cute-reaction"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- مقياس الحب التفاعلي -->
+    <section id="love-meter-section" class="section">
+      <div class="container meter-box glass-sheen reveal">
+        <span class="section-tag">للتأكيد بس يعني</span>
+        <h2>بحبك قد إيه يا أكابر؟</h2>
+        <p class="meter-sub">حركي المؤشر وشوفي قلبي بيقول إيه</p>
+        <div class="meter-heart-display">
+          <span id="meter-percent">∞%</span>
+        </div>
+        <input type="range" id="love-range" min="1" max="100" value="100" aria-label="مقياس الحب" />
+        <p id="meter-text" class="meter-text">
+          حبي ليكي يا أكابر ملوش آخر… فوق أي رقم وفوق أي وصف! ♥
+        </p>
+      </div>
+    </section>
+
+    <!-- وعودنا وأحلامنا -->
+    <section id="promises" class="section alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">عهود من قلبي لقلبك</span>
+          <h2>وعودي ليكي دايمًا</h2>
+          <p>كلمات هفضل محافظ عليها طول ما فيا نفس</p>
+        </div>
+
+        <div class="promises-timeline reveal">
+          <div class="promise-item glass-sheen">
+            <span class="promise-num">٠١</span>
+            <div>
+              <h3>هكون دايمًا أمانك وسندك</h3>
+              <p>في وقت فرحك أضحك معاكي، وفي وقت زعلك أكون أول حضن وكلمة تهوّن عليكي الدنيا كلها.</p>
+            </div>
+          </div>
+          <div class="promise-item glass-sheen">
+            <span class="promise-num">٠٢</span>
+            <div>
+              <h3>هحبك في كل حالاتك</h3>
+              <p>في هدوءك وشقاوتك، في غيرتك ودلعك، في كل تفصيلة صغيرة فيكي يا أكابر.</p>
+            </div>
+          </div>
+          <div class="promise-item glass-sheen">
+            <span class="promise-num">٠٣</span>
+            <div>
+              <h3>عمري ما أنسى يوم ٢٧ / ١١ / ٢٠٢٦</h3>
+              <p>هيفضل يوم الأحد ده أجمل عيد في حياتنا، وهنحتفل بيه كل شهر وكل سنة بإذن الله.</p>
+            </div>
+          </div>
+          <div class="promise-item glass-sheen">
+            <span class="promise-num">٠٤</span>
+            <div>
+              <h3>أنتِ الأول والأخير</h3>
+              <p>مفيش في قلبي مكان لحد غيرك، وجودك كفاية يغنيني عن الدنيا وما فيها.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-hearts">♥ ♥ ♥</div>
+      <p class="footer-main">
+        صُنع بكل الحب والرومانسية والشياكة لعيون <strong>أكابر</strong>
+      </p>
+      <p class="footer-dates">
+        ٢٥/٧/٢٠٠٩ ♥ ٣/٣/٢٠٠٩ — قصتنا بدأت يوم الأحد ٢٧/١١/٢٠٢٦
+      </p>
+      <p class="footer-sign">من <span class="my-name-text">محمد</span> للأبد</p>
+    </div>
+  </footer>
+
+  <!-- نافذة تعديل الاسم -->
+  <div id="name-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="close-modal-backdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal-btn" aria-label="إغلاق">×</button>
+      <h3 id="modal-title">اكتب اسمك عشان يظهر جنب «أكابر» ♥</h3>
+      <p>حط اسمك هنا وهيتحدث فورًا في كل الرسائل والهيدر والتوقيعات:</p>
+      <form id="name-form">
+        <input
+          type="text"
+          id="my-name-input"
+          placeholder="مثال: محمد / أحمد / محمود..."
+          maxlength="30"
+          required
+        />
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">حفظ الاسم ♥</button>
+          <button type="button" id="reset-name-btn" class="btn-secondary">رجّع «حبيبك»</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
